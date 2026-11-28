@@ -24,6 +24,12 @@ export default function ApiKeysModal({ onClose, title = 'Gemini API key', intro,
     return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  useEffect(() => {
+    const r = document.documentElement;
+    r.classList.add('lock-scroll');
+    return () => r.classList.remove('lock-scroll');
+  }, []);
+  
   const save = async (e) => {
     e.preventDefault();
     setError('');
