@@ -12,7 +12,10 @@ export default function Hero({ onSubmit }) {
   return (
     <main className="hero">
       <section className="hero-left">
-        <h1><span className="cy">MEET<br /></span><h1 className="cy2">MEDORA</h1></h1>
+        <h1>
+          <span className="cy">MEET</span>
+          <span className="cy2" style={{ display: 'block' }}>MEDORA</span>
+        </h1>
         <p className="lede">An autonomous agentic system for discovering, analyzing and synthesizing clinical evidence from trusted medical sources.</p>
         <QueryBox onSubmit={onSubmit} />
         <div className="chips" aria-label="Example questions">
