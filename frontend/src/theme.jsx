@@ -20,6 +20,8 @@ export function ThemeProvider({ children }) {
   // Apply before paint so the whole page switches in the same frame.
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#0A1216' : '#EAF2F5');   // ← new
     try { localStorage.setItem(KEY, theme); } catch { /* storage unavailable */ }
   }, [theme]);
 
