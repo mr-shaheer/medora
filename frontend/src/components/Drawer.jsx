@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Icon } from './ui.jsx';
 
 export default function Drawer({ tab, setTab, history, saved, onAsk, onOpenSaved, onDelete, onDeleteSaved, onClearAll, onClose }) {
