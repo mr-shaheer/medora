@@ -11,7 +11,7 @@ const CAPS = [
 export default function Hero({ onSubmit }) {
   return (
     <main className="hero">
-      <section className="hero-left">
+      <section className="hero-left snap-screen" aria-label="Search clinical evidence">
         <h1>
           <span className="cy">MEET</span>
           <span className="cy2" style={{ display: 'block' }}>MEDORA</span>
@@ -19,10 +19,16 @@ export default function Hero({ onSubmit }) {
         <p className="lede">An autonomous agentic system for discovering, analyzing and synthesizing clinical evidence from trusted medical sources.</p>
         <QueryBox onSubmit={onSubmit} />
         <div className="chips" aria-label="Example questions">
-          {EXAMPLES.map((e) => <button key={e} className="chip" onClick={() => onSubmit(e)}>{e}</button>)}
+          {EXAMPLES.map((e) => (
+            <button key={e} className="chip" onClick={() => onSubmit(e)}>
+              <span>{e}</span>
+              <span className="chip-arrow"><Icon name="arrow" size={15} /></span>
+            </button>
+          ))}
         </div>
+        <span className="snap-cue" aria-hidden="true">Swipe up to meet Medora <Icon name="chevron" size={15} /></span>
       </section>
-      <section className="hero-right" aria-label="Medora capabilities">
+      <section className="hero-right snap-screen" aria-label="Medora capabilities">
         <div className="robot-stage"><Robot /></div>
         <div className="bubble"><strong>Hi there! I'm Medora.</strong><span>I’m here to make clinical research faster, clearer and more accessible.</span></div>
         <ul className="caps">
