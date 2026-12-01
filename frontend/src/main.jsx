@@ -10,9 +10,9 @@ import './styles.css';
 function Root() {
   const { user } = useAuth();
   if (user === undefined) return null;   // still checking the cookie
-  return (
+  return user ? <App /> : (
     <>
-      {user ? <App /> : <AuthPage />}
+      <AuthPage />
       <div className="theme-dock">
         <ThemeToggle size="sm" />
       </div>
