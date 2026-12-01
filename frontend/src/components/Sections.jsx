@@ -59,7 +59,7 @@ export default function Sections({ onSubmit }) {
   const [openFaq, setOpenFaq] = useState(null);
   return (
     <div className="landing" ref={ref}>
-      <section className="section reveal" aria-labelledby="how-title">
+      <section className="section reveal snap-screen" aria-labelledby="how-title">
         <div className="section-head">
           <small>How it works</small>
           <h2 id="how-title">From question to cited answer</h2>
@@ -77,7 +77,7 @@ export default function Sections({ onSubmit }) {
         </div>
       </section>
 
-      <section className="section reveal" aria-labelledby="sources-title">
+      <section className="section reveal snap-screen" aria-labelledby="sources-title">
         <div className="section-head">
           <small>Trusted sources</small>
           <h2 id="sources-title">Where the evidence comes from</h2>
@@ -94,7 +94,7 @@ export default function Sections({ onSubmit }) {
         </div>
       </section>
 
-      <section className="section reveal" aria-labelledby="example-title">
+      <section className="section reveal snap-screen" aria-labelledby="example-title">
         <div className="section-head">
           <small>See an example</small>
           <h2 id="example-title">What an answer looks like</h2>
@@ -121,44 +121,47 @@ export default function Sections({ onSubmit }) {
         </div>
       </section>
 
-      <section className="section reveal" aria-labelledby="trust-title">
-        <div className="section-head">
-          <small>Built for trust</small>
-          <h2 id="trust-title">Why you can rely on it</h2>
-          <p>Careful checks are built into every step, not added at the end.</p>
+      <section className="section reveal split-mobile" aria-labelledby="trust-title">
+        <div className="snap-panel">
+          <div className="section-head">
+            <small>Built for trust</small>
+            <h2 id="trust-title">Why you can rely on it</h2>
+            <p>Careful checks are built into every step, not added at the end.</p>
+          </div>
+          <div className="trust-grid">
+            {TRUST.map((t, i) => (
+              <div className="trust reveal-item" style={{ '--i': i }} key={t.t}>
+                <span className="cap-ic"><Icon name={t.icon} /></span>
+                <b>{t.t}</b>
+                <small>{t.s}</small>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="trust-grid">
-          {TRUST.map((t, i) => (
-            <div className="trust reveal-item" style={{ '--i': i }} key={t.t}>
-              <span className="cap-ic"><Icon name={t.icon} /></span>
-              <b>{t.t}</b>
-              <small>{t.s}</small>
-            </div>
-          ))}
-        </div>
-        <div className="faq">
-          {FAQS.map(([q, a], i) => (
-            <div
-              className="faq-item reveal-item"
-              data-open={openFaq === i}
-              style={{ '--i': i }}
-              key={q}
-            >
-              <button
-                type="button"
-                className="faq-q"
-                aria-expanded={openFaq === i}
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+        <div className="snap-panel snap-panel--faq" aria-labelledby="faq-title">
+          <h3 className="faq-title" id="faq-title">Common questions</h3>
+          <div className="faq">
+            {FAQS.map(([q, a], i) => (
+              <div
+                className="faq-item reveal-item"
+                data-open={openFaq === i}
+                style={{ '--i': i }}
+                key={q}
               >
-                {q}
-              </button>
-              <div className="faq-a"><div><p>{a}</p></div></div>
-            </div>
-          ))}
+                <button
+                  type="button"
+                  className="faq-q"
+                  aria-expanded={openFaq === i}
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                >
+                  {q}
+                </button>
+                <div className="faq-a"><div><p>{a}</p></div></div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-
-      <p className="foot-note">Medora synthesizes evidence, it doesn’t replace clinical judgment. Always verify against primary sources.</p>
     </div>
   );
 }
