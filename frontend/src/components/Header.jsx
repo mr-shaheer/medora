@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Icon, Logo } from './ui.jsx';
 import ProfileMenu from './ProfileMenu.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 
 export default function Header({ onNew, onDrawer, savedCount, inWork, drawer }) {
-  // Once the page scrolls, the floating pill compacts slightly and lifts its shadow.
   const [stuck, setStuck] = useState(false);
 
   useEffect(() => {
@@ -46,6 +46,7 @@ export default function Header({ onNew, onDrawer, savedCount, inWork, drawer }) 
           >
             <Icon name="clock" size={16} /> <span className="hide-sm">History</span>
           </button>
+          <ThemeToggle size="sm" className="nav-theme" />
           <ProfileMenu savedCount={savedCount} onSaved={() => onDrawer('saved')} />
         </nav>
       </div>
