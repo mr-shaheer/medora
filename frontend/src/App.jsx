@@ -37,6 +37,33 @@ export default function App() {
   useEffect(() => save('medora.saved', saved), [saved]);
   useEffect(() => save('medora.savedQueries', saved), [saved]);
 
+  // Phone-only CSS uses this class to turn the home page into full-screen snap sections.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('home-snap', view === 'home');
+    return () => root.classList.remove('home-snap');
+  }, [view]);
+
+  // Hide the "swipe up" cue as soon as the page leaves the first screen, then
+  // bring it back when the user returns. A class avoids re-rendering during scroll.
+  useEffect(() => {
+    if (view !== 'home') return;
+    const root = document.documentElement;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      root.classList.toggle('cue-away', window.scrollY > 8);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      root.classList.remove('cue-away');
+    };
+  }, [view]);
+
   useEffect(() => { listKeys().catch(() => { /* couldn't check: let the server decide */ }); }, []);
 
   const ask = async (q) => {
@@ -80,7 +107,11 @@ export default function App() {
     setStage(STAGES.length); setView('work');
     window.scrollTo({ top: 0 });
   };
-  const home = () => { ctrl.current?.abort(); setView('home'); };
+  const home = () => {
+    ctrl.current?.abort();
+    setView('home');
+    window.scrollTo({ top: 0 });
+  };
   const toggleSave = () => {
     if (!result) return;
     setSaved((s) => (s.some((x) => x.q === question)
