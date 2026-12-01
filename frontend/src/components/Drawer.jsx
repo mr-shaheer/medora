@@ -5,6 +5,17 @@ export default function Drawer({ tab, setTab, history, saved, onAsk, onOpenSaved
   const [confirmQ, setConfirmQ] = useState(null);      // query showing the confirm box
   const [confirmAll, setConfirmAll] = useState(false); // clear-all showing the confirm box
 
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('lock-scroll');
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      root.classList.remove('lock-scroll');
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
   return (
     <>
       <div className="scrim" onClick={onClose} />
