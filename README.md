@@ -4,7 +4,7 @@
 
 ### An autonomous agentic system for discovering and synthesizing clinical evidence
 
-*Multi-source medical research, trusted evidence and clear answers - designed to make complex medical information easier to explore and understand.*
+*Multi-source medical research, trusted evidence and clear answers - designed to make complex medical information easier to explore and understand*
 
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![OpenAI Agents SDK](https://img.shields.io/badge/OpenAI_Agents_SDK-0.20+-412991?style=for-the-badge&logo=openai&logoColor=white)](https://github.com/openai/openai-agents-python)
