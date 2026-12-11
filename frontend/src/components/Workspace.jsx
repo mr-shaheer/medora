@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon, SOURCES } from './ui.jsx';
+import { Icon } from './ui.jsx';
 import Evidence from './Evidence.jsx';
 import QueryBox from './QueryBox.jsx';
 import { STAGES } from '../api';
@@ -73,6 +73,7 @@ export default function Workspace({ question, stage, result, error, saved, onSav
           )}
         </div>
         <h2>{question}</h2>
+        {result?.demo && <p className="demo">Sample data (VITE_USE_DEMO=true)</p>}
       </section>
         {error ? (
           <section className="notice err" role="alert">
@@ -116,24 +117,6 @@ export default function Workspace({ question, stage, result, error, saved, onSav
         )}
         {(done || error) && <div className="followup"><QueryBox compact onSubmit={onSubmit} /></div>}
       </div>
-
-      <aside className="rail" aria-label="How this answer was made">
-        <h3>How Medora found this</h3>
-        {done ? (
-          <dl>
-            <dt>Evidence dates</dt><dd>{(() => {
-              const ys = result.evidence.map((e) => parseInt(String(e.date).slice(0, 4))).filter(Boolean);
-              return ys.length ? `${Math.min(...ys)}–${Math.max(...ys)}` : 'Not reported';
-            })()}</dd>
-            <dt>Sources searched</dt><dd>{(result.route?.sources || []).map((s) => SOURCES[s] ?? s).join(', ') || 'Not reported'}{result.route?.confidence != null && <small>Route confidence {Math.round(result.route.confidence * 100)}%</small>}</dd>
-            <dt>Documents retrieved</dt><dd>{result.counts.retrieved}<small>{result.counts.unique} after removing duplicates</small></dd>
-            <dt>Retracted papers removed</dt><dd>{result.counts.retracted}</dd>
-            <dt>Used in answer</dt><dd>{result.counts.selected}<small>Ranked by study design</small></dd>
-            <dt>Grounding check</dt><dd className={ok ? 'ok' : ''}>{ok ? 'Answer checked against the sources' : 'Insufficient evidence'}</dd>
-          </dl>
-        ) : <p className="empty">Details appear when the research finishes.</p>}
-        {result?.demo && <p className="demo">Sample data (VITE_USE_DEMO=true)</p>}
-      </aside>
     </main>
   );
 }
