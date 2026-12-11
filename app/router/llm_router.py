@@ -5,7 +5,7 @@ from agents import AsyncOpenAI
 from app.model import get_gemini_client
 from .metadata import MCPS
 
-ROUTER_MODEL = "gemini-2.5-flash"
+ROUTER_MODEL = "gemini-3.5-flash-lite"
 
 class RouterResult(BaseModel):
     source: Literal["pubmed", "clinicaltrials", "fda"]
