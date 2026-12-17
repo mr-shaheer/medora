@@ -95,7 +95,7 @@ export default function App() {
         setNeedKeyFor(q); return;
       }
       setError(e instanceof TypeError
-        ? "Can't reach the Medora API. Start it from the project root with: uvicorn api:app --port 8000"
+        ? "Can't reach the Medora API. Start it from the project root with: uvicorn medora_api:app --port 8000"
         : e.message);
     }
   };
