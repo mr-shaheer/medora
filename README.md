@@ -25,7 +25,7 @@
 
 Rather than asking one model to "know" medicine, Medora is built as a **pipeline of specialized stages**: a router picks the right medical database, an agent retrieves raw documents through MCP tools, the evidence is chunked and deduplicated, a Postgres + pgvector store performs hybrid semantic/keyword search, a reasoning agent drafts an answer with inline citations, and a final verifier agent checks that draft against the evidence before anything is shown to the user.
 
-> 💡 **Why this project matters:** it's a worked example of *retrieval-augmented reasoning done carefully* — hybrid search (not just embeddings), a rerank step that respects clinical evidence hierarchy, retracted-study filtering, a self-maintaining cache with TTL + LRU eviction, and a dedicated grounding pass so the model can't quietly hallucinate a citation.
+> 💡 **Why this project matters:** it's a worked example of *retrieval-augmented reasoning done carefully* - hybrid search (not just embeddings), a rerank step that respects clinical evidence hierarchy, retracted-study filtering, a self-maintaining cache with TTL + LRU eviction, and a dedicated grounding pass so the model can't quietly hallucinate a citation.
 
 ---
 
