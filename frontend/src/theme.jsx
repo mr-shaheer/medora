@@ -2,14 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 
 const KEY = 'medora.theme';
 const TRANSITION_MS = 560;
-const ThemeContext = createContext({ theme: 'light', toggle: () => {} });
+const ThemeContext = createContext({ theme: 'dark', toggle: () => {} });
 
-// Light is always the default; the OS preference is intentionally ignored.
+// Dark is the default; the OS preference is intentionally ignored.
 const read = () => {
   try {
-    return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light';
+    return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 };
 
