@@ -20,7 +20,8 @@ COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
-_pool = ConnectionPool(conninfo=NEON_DATABASE_URL, min_size=1, max_size=5, open=False)
+_pool = ConnectionPool(conninfo=NEON_DATABASE_URL, min_size=1, max_size=5, open=False,
+                       check=ConnectionPool.check_connection)  # drop connections Neon has closed while idle
 _pool.open()
 
 def _db():
