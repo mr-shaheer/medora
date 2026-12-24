@@ -1,13 +1,7 @@
 {
-    "installCommand": "cd frontend && npm install",
+    "installCommand": "cd frontend && npm ci",
     "buildCommand": "cd frontend && npm run build",
     "outputDirectory": "frontend/dist",
-    "rewrites": [
-      { "source": "/api/(.*)", "destination": "/api/index" }
-    ],
-    "functions": {
-      "api/index.py": { "maxDuration": 300 }
-    },
     "crons": [
       { "path": "/api/cron/maintenance", "schedule": "0 3 * * *" }
     ]
