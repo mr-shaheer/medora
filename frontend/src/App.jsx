@@ -31,6 +31,7 @@ export default function App() {
   const [saved, setSaved] = useState(() => load('medora.savedQueries'));
   const [drawer, setDrawer] = useState(null);
   const [needKeyFor, setNeedKeyFor] = useState(null); // the question waiting for an API key
+  const [sectionJump, setSectionJump] = useState(null); // { id, tick } for Explore links
   const ctrl = useRef(null);
 
   useEffect(() => saveHistory(history), [history]);
@@ -65,6 +66,14 @@ export default function App() {
   }, [view]);
 
   useEffect(() => { listKeys().catch(() => { /* couldn't check: let the server decide */ }); }, []);
+
+  // Run the question a visitor typed on the front page before signing in.
+  useEffect(() => {
+    const q = sessionStorage.getItem('medora.pending');
+    if (!q) return;
+    sessionStorage.removeItem('medora.pending');
+    ask(q);
+  }, []);
 
   const ask = async (q) => {
     // No API key saved yet? Ask for it first instead of starting a search that would fail.
@@ -112,6 +121,25 @@ export default function App() {
     setView('home');
     window.scrollTo({ top: 0 });
   };
+  // Explore links jump to page sections, switching back to home first if a result is open.
+  useEffect(() => {
+    if (view !== 'home' || !sectionJump) return;
+    const raf = requestAnimationFrame(() => {
+      const el = document.getElementById(sectionJump.id);
+      if (!el) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [view, sectionJump]);
+  const goToSection = (id) => {
+    setDrawer(null);
+    if (view !== 'home') {
+      ctrl.current?.abort();
+      setView('home');
+    }
+    setSectionJump((s) => ({ id, tick: (s?.tick || 0) + 1 }));
+  };
   const toggleSave = () => {
     if (!result) return;
     setSaved((s) => (s.some((x) => x.q === question)
@@ -123,7 +151,7 @@ export default function App() {
   const clearHistory = () => setHistory([]);
   return (
     <>
-      <Header inWork={view === 'work'} savedCount={saved.length} onDrawer={setDrawer} onNew={home} drawer={drawer} />
+      <Header inWork={view === 'work'} savedCount={saved.length} onDrawer={setDrawer} onNew={home} drawer={drawer} onSection={goToSection} />
       {view === 'home'
         ? <><Hero onSubmit={ask} /><Sections onSubmit={ask} /></>
         : <Workspace key={question} question={question} stage={stage} result={result} error={error} saved={saved.some((s) => s.q === question)} onSave={toggleSave} onSubmit={ask} onRetry={() => ask(question)} />}
