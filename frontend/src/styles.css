@@ -32,7 +32,7 @@
   --overlay:rgba(0,0,0,.5);--hero-glow:rgba(0,212,224,.07);--hero-glow-2:rgba(0,200,215,.04);
   --bg-grid:rgba(140,235,245,.07);--bg-orbit:rgba(0,229,229,.18);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{background:var(--bg);scroll-padding-top:calc(var(--header-h) + var(--header-gap) + var(--header-gap) + 13px);scroll-padding-bottom:calc(96px + var(--sa-b))}
+html{background:var(--bg);scroll-padding-top:calc(var(--header-h) + var(--header-gap) + 20px);scroll-padding-bottom:calc(96px + var(--sa-b))}
 body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5;transition:background-color .3s ease,color .3s ease;
   background-image:radial-gradient(60% 50% at 78% 38%,var(--hero-glow),transparent 70%)}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
@@ -324,7 +324,7 @@ button.row:hover{border-color:var(--cyan);background:var(--cyan-t)}
 
 /* auth page */
 .auth{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative}
-.theme-dock{position:fixed;top:var(--header-gap);right:20px;height:var(--header-h);display:flex;align-items:center;z-index:40}
+.theme-dock{position:fixed;top:var(--header-gap);right:20px;height:var(--header-h);display:flex;align-items:center;z-index:15}
 .auth-card{width:100%;max-width:400px;display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;transition:background .3s,border-color .3s}
 .auth-card h2{font-size:24px;letter-spacing:-.02em;margin-top:6px}
 .auth-card input{font:inherit;padding:13px 16px;border:1px solid var(--line);border-radius:14px;outline:0;background:var(--surface);color:inherit}
@@ -375,8 +375,8 @@ button.row:hover{border-color:var(--cyan);background:var(--cyan-t)}
 
 /* landing sections */
 .landing{max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,40px) 80px;display:grid;gap:72px}
-.reveal{opacity:0;transform:translateY(28px) scale(.97)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0}
+.reveal.in{opacity:1}
 .section{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:34px clamp(20px,3vw,36px);transition:background .3s,border-color .3s}
 .section-head{max-width:64ch;margin-bottom:24px}
 .section-head small{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan-d)}
@@ -400,7 +400,7 @@ button.row:hover{border-color:var(--cyan);background:var(--cyan-t)}
 .example-ev{display:grid;gap:8px}
 .example-ev-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .example-ev-row b{color:var(--ink);font-size:13px;text-transform:capitalize}
-.faq{display:grid;gap:8px;margin-top:24px}
+.faq{display:grid;gap:8px;margin-top:0}
 .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--surface-3)}
 .faq-q{width:100%;cursor:pointer;padding:14px 18px;font:inherit;font-weight:700;font-size:15px;color:inherit;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .faq-q::after{content:"+";color:var(--cyan-d);font-size:20px;line-height:1}
@@ -725,16 +725,7 @@ button,a,.chip,.faq-q,.row,.cite{-webkit-tap-highlight-color:transparent;touch-a
 /* =====================================================================
    PHONE SECTION PAGING  ·  home only, portrait phones
    ===================================================================== */
-.nav-theme{flex:none}
-.faq-title{display:none}
 .snap-cue{display:none}
-
-@media (max-width:960px){
-  /* The theme switch now lives inside the header, so the header no longer
-     needs to reserve space for a separate floating dock. */
-  .header{padding-right:max(var(--dock-r),var(--sa-r))}
-  .nav .theme-toggle--sm{--tt-w:82px;--tt-h:34px;margin-left:2px}
-}
 
 @media (max-width:720px){
   :root{
@@ -809,8 +800,7 @@ button,a,.chip,.faq-q,.row,.cite{-webkit-tap-highlight-color:transparent;touch-a
   .reveal-item{transform:translateY(10px)}
   .reveal-item.in{transform:none}
 
-  .section.snap-screen,
-  .split-mobile > .snap-panel{
+  .section.snap-screen{
     min-height:var(--snap-h);
     scroll-snap-align:start;
     scroll-snap-stop:always;
@@ -852,40 +842,6 @@ button,a,.chip,.faq-q,.row,.cite{-webkit-tap-highlight-color:transparent;touch-a
   .example-ev-row{padding:6px 0;border-top:1px solid var(--line);font-size:12.5px;gap:6px}
   .example-ev-row:first-child{border-top:0}
 
-  /* trust + FAQ share a desktop card, but become two phone screens */
-  .section.split-mobile{
-    display:block;
-    min-height:0;
-    padding:0;
-    border:0;
-    border-radius:0;
-    background:none;
-    box-shadow:none;
-  }
-  .section.split-mobile::before{display:none}
-  .split-mobile > .snap-panel{
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    padding:clamp(22px,4svh,34px) 16px;
-    border:1px solid var(--line);
-    border-radius:var(--r);
-    background:var(--surface);
-    box-shadow:var(--shadow-soft);
-  }
-  .split-mobile > .snap-panel::before{
-    content:"";
-    position:absolute;
-    top:-1px;
-    left:16px;
-    width:56px;
-    height:3px;
-    border-radius:0 0 4px 4px;
-    background:var(--cyan);
-  }
-  .split-mobile > .snap-panel + .snap-panel{margin-top:8px}
-
   .trust-grid{grid-template-columns:1fr;gap:9px}
   .trust{
     display:grid;
@@ -899,15 +855,7 @@ button,a,.chip,.faq-q,.row,.cite{-webkit-tap-highlight-color:transparent;touch-a
   .trust b{font-size:14px;margin-top:0}
   .trust small{font-size:12.5px;line-height:1.4}
 
-  .faq-title{
-    display:block;
-    margin-bottom:16px;
-    color:var(--ink);
-    font-size:clamp(22px,6.4vw,27px);
-    line-height:1.15;
-    letter-spacing:-.02em;
-  }
-  .faq{margin-top:0;gap:7px}
+  .faq{gap:7px}
   .faq-q{padding:12px 14px;min-height:44px;font-size:14px}
   .faq p{padding:0 14px 13px;font-size:13.5px;line-height:1.55}
   .foot-note{margin-top:14px;padding-bottom:0;font-size:11.5px;line-height:1.5}
@@ -931,8 +879,7 @@ button,a,.chip,.faq-q,.row,.cite{-webkit-tap-highlight-color:transparent;touch-a
   .caps b{font-size:13px}
   .caps small{font-size:11.5px}
 
-  .section.snap-screen,
-  .split-mobile > .snap-panel{padding-top:18px;padding-bottom:22px}
+  .section.snap-screen{padding-top:18px;padding-bottom:22px}
   .section-head{margin-bottom:12px}
   .section-head h2{font-size:clamp(21px,6vw,25px)}
   .section-head p{font-size:13.5px;line-height:1.45}
@@ -1003,8 +950,7 @@ button,a,.chip,.faq-q,.row,.cite{-webkit-tap-highlight-color:transparent;touch-a
   .caps b{font-size:12.5px}
   .caps small{font-size:11px}
 
-  .section.snap-screen,
-  .split-mobile > .snap-panel{padding-top:16px;padding-bottom:18px}
+  .section.snap-screen{padding-top:16px;padding-bottom:18px}
   .section[aria-labelledby="how-title"] .section-head p,
   .section[aria-labelledby="example-title"] .section-head p{display:none}
   .section-head{margin-bottom:10px}
@@ -1026,4 +972,54 @@ button,a,.chip,.faq-q,.row,.cite{-webkit-tap-highlight-color:transparent;touch-a
 @media (prefers-reduced-motion:reduce){
   html.home-snap{scroll-snap-type:none}
   .snap-cue{animation:none;transition:none}
+}
+/* ---------- public front page ---------- */
+.public-links{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}
+.public-links a{color:var(--mute);text-decoration:none}
+.public-links a:hover{color:var(--cyan-d)}
+.public-links+.nav-public{margin-left:12px}
+.public h2[id],.public h3[id]{scroll-margin-top:130px}
+.public .snap-cue{display:none}
+.public-cta{max-width:1100px;margin:0 auto 56px;padding:0 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+.public-cta h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em}
+.public-cta p{color:var(--mute)}
+.public-foot{border-top:1px solid var(--line);padding:28px 24px 36px;display:grid;gap:10px;justify-items:center;text-align:center;color:var(--mute);font-size:13px}
+@media(max-width:960px){.public-links{display:none}.public-links+.nav-public{margin-left:auto}}
+@media(max-width:720px){.nav.nav-public .btn{width:auto;height:38px;padding:0 13px}}
+@media(max-width:480px){.public .logo svg{width:30px}.nav.nav-public .btn{padding:0 10px;font-size:13px}}
+
+/* ---------- explore sections menu (logged-in header) ---------- */
+.explore{position:relative;flex:none}
+.explore-caret{display:inline-flex;margin-left:-2px}
+.explore-menu{left:0;right:auto;min-width:210px}
+/* reserve room for Explore next to New research + History on narrower desktops */
+@media (max-width:1200px){
+  .header .tagline{display:none}
+}
+@media (max-width:720px){
+  .header-shell{position:relative}
+  .explore-caret{display:none}
+  .header .nav{gap:6px}
+  .header .nav .btn{flex:none;width:38px;height:38px;padding:0;justify-content:center}
+  .header .avatar{width:36px;height:36px}
+  .header .profile{margin-left:0}
+  /* sheet-style dropdown aligned to the header pill (absolute avoids the shell's transform/scale containing block) */
+  .explore{position:static}
+  .explore-menu{
+    top:calc(100% + 10px);
+    left:6px;
+    right:6px;
+    width:auto;
+    min-width:0;
+    max-width:none;
+  }
+}
+@media (max-width:480px){
+  .header .logo-word{display:none}
+  .header .logo svg{width:30px;height:34px}
+}
+@media (max-width:360px){
+  .header .nav{gap:4px}
+  .header .nav .btn{width:36px;height:36px}
+  .header .avatar{width:34px;height:34px}
 }
