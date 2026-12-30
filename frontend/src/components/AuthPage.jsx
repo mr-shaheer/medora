@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Icon, Logo } from './ui.jsx';
 import { useAuth } from '../auth.jsx';
 
-export default function AuthPage() {
+export default function AuthPage({ mode, onNavigate }) {
   const { login, signup } = useAuth();
-  const [mode, setMode] = useState('login');
+  const pending = sessionStorage.getItem('medora.pending');
   const [form, setForm] = useState({ name: '', email: '', password: '', api_key: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -32,6 +32,7 @@ export default function AuthPage() {
           MEDORA
         </span>
         <h2>{isSignup ? 'Create your account' : 'Welcome back'}</h2>
+        {pending && <p className="auth-hint">Your question will run after you {isSignup ? 'register' : 'log in'}: “{pending}”</p>}
 
         {isSignup && (
           <input placeholder="Full name" value={form.name} onChange={set('name')}
@@ -60,16 +61,17 @@ export default function AuthPage() {
         {error && <p className="auth-error" role="alert">{error}</p>}
 
         <button className="btn btn-solid" disabled={busy} aria-busy={busy}>
-          {busy ? 'Please wait…' : isSignup ? 'Sign up' : 'Log in'}
+          {busy ? 'Please wait…' : isSignup ? 'Register' : 'Log in'}
         </button>
 
         <p className="auth-switch">
           {isSignup ? 'Already have an account?' : 'New to Medora?'}{' '}
           <button type="button" className="link"
-                  onClick={() => { setMode(isSignup ? 'login' : 'signup'); setError(''); setShowPass(false); }}>
-            {isSignup ? 'Log in' : 'Sign up'}
+                  onClick={() => { onNavigate(isSignup ? '/login' : '/register'); setError(''); setShowPass(false); }}>
+            {isSignup ? 'Log in' : 'Register'}
           </button>
         </p>
+        <button type="button" className="link" onClick={() => onNavigate('/')}>Back to home</button>
       </form>
     </main>
   );
