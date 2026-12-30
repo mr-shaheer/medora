@@ -13,7 +13,7 @@ from app.api_keys import router as keys_router, init_api_keys_table, get_user_ke
 from app.model import use_key
 
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from app.auth import router as auth_router, current_user, init_users_table
@@ -215,4 +215,9 @@ async def research(req: ResearchRequest, user: dict = Depends(current_user)):
 
 _dist = Path(__file__).parent / "frontend" / "dist"
 if _dist.exists() and not ON_VERCEL:
+    @app.get("/login")
+    @app.get("/register")
+    def auth_pages():
+        return FileResponse(_dist / "index.html")
+
     app.mount("/", StaticFiles(directory=_dist, html=True), name="frontend")
