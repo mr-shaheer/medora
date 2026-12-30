@@ -17,6 +17,8 @@ const P = {
   eyeOff: <><path d="M3 3l18 18" /><path d="M10.58 10.58A2 2 0 0 0 12 14a2 2 0 0 0 1.42-3.42" /><path d="M9.36 5.08A10.07 10.07 0 0 1 12 5c7 0 10 7 10 7a18.45 18.45 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 0 1-2.83-2.83" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /></>,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></>,
   moon: <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" />,
+  compass: <><circle cx="12" cy="12" r="9" /><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z" /></>,
+  help: <><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7" /><path d="M12 17h.01" /></>,
 };
 export const Icon = ({ name, size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{P[name]}</svg>
@@ -24,7 +26,7 @@ export const Icon = ({ name, size = 20 }) => (
 export const Logo = () => (
   <span className="logo">
     <svg width="45" height="34" viewBox="0 0 20 36" aria-hidden="true"><path d="M13 3h8v10h10v8H21v10h-8V21H3v-8h10V3Z" fill="none" stroke="var(--cyan)" strokeWidth="3.2" strokeLinejoin="round" /></svg>
-    MEDORA
+    <span className="logo-word">MEDORA</span>
   </span>
 );
 export const SOURCES = { pubmed: 'PubMed', clinicaltrials: 'ClinicalTrials', fda: 'FDA' };
