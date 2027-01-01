@@ -33,7 +33,6 @@ export default function Landing({ onNavigate, onAsk }) {
 
       <section className="public-cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Ask your first clinical question</h2>
-        <p>Create an account and add your Gemini API key to start searching.</p>
         <button className="btn btn-cy" onClick={() => onNavigate('/register')}>Register</button>
       </section>
 
