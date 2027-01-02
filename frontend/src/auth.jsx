@@ -28,14 +28,19 @@ export function AuthProvider({ children }) {
   }, []);
 
   const signup = async ({ api_key, ...account }) => {
-    const created = await call('signup', account);
-    if (api_key?.trim()) {
+    const pending = await call('signup', account);
+    return { ...pending, api_key: api_key?.trim() || '' };
+  };
+  const verifyOtp = async ({ email, otp, api_key }) => {
+    const created = await call('verify-otp', { email, otp });
+    if (api_key) {
       try { await addKey('Gemini', api_key); } catch { /* optional: they can add it later in API keys */ }
     }
     setUser(created);
   };
+  const resendOtp = (email) => call('resend-otp', { email });
   const login = async ({ email, password }) => setUser(await call('login', { email, password }));
   const logout = async () => { await call('logout').catch(() => {}); setUser(null); };
 
-  return <AuthContext.Provider value={{ user, signup, login, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, signup, verifyOtp, resendOtp, login, logout }}>{children}</AuthContext.Provider>;
 }
