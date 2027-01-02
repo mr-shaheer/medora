@@ -330,6 +330,7 @@ button.row:hover{border-color:var(--cyan);background:var(--cyan-t)}
 .auth-card input{font:inherit;padding:13px 16px;border:1px solid var(--line);border-radius:14px;outline:0;background:var(--surface);color:inherit}
 .auth-card input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,200,215,.15)}
 .auth-card .btn{justify-content:center;padding:13px}
+.btn-otp:disabled:not([aria-busy="true"]){background:var(--surface-2);border-color:var(--line);color:var(--mute);box-shadow:none;opacity:1;cursor:not-allowed}
 .btn:disabled{opacity:.6;cursor:wait}
 .auth-error{color:var(--error);font-size:14px}
 .auth-switch{font-size:14px;color:var(--mute);text-align:center}
