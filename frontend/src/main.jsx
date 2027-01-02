@@ -6,6 +6,7 @@ import AuthPage from './components/AuthPage.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import { AuthProvider, useAuth } from './auth.jsx';
 import { ThemeProvider } from './theme.jsx';
+import PasswordPage from './components/PasswordPage.jsx';
 import './styles.css';
 
 function Root() {
@@ -20,7 +21,7 @@ function Root() {
 
   // Signed-in users always work from "/".
   useEffect(() => {
-    if (user && path !== '/') {
+    if (user && path !== '/' && path !== '/reset-password') {
       window.history.replaceState(null, '', '/');
       setPath('/');
     }
@@ -42,11 +43,15 @@ function Root() {
   const isAuth = path === '/login' || path === '/register';
   return (
     <>
-      {user
-        ? <App />
-        : isAuth
-          ? <AuthPage mode={path === '/register' ? 'signup' : 'login'} onNavigate={navigate} />
-          : <Landing onNavigate={navigate} onAsk={ask} />}
+      {path === '/reset-password'
+        ? <PasswordPage key="reset" mode="reset" onNavigate={navigate} />
+        : user
+          ? <App />
+          : path === '/forgot-password'
+            ? <PasswordPage key="forgot" mode="forgot" onNavigate={navigate} />
+            : isAuth
+              ? <AuthPage mode={path === '/register' ? 'signup' : 'login'} onNavigate={navigate} />
+              : <Landing onNavigate={navigate} onAsk={ask} />}
       <div className="theme-dock">
         <ThemeToggle size="sm" />
       </div>
