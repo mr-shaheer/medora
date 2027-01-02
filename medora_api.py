@@ -217,6 +217,8 @@ _dist = Path(__file__).parent / "frontend" / "dist"
 if _dist.exists() and not ON_VERCEL:
     @app.get("/login")
     @app.get("/register")
+    @app.get("/forgot-password")
+    @app.get("/reset-password")
     def auth_pages():
         return FileResponse(_dist / "index.html")
 
